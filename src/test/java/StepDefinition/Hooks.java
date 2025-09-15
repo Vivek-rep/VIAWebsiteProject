@@ -14,7 +14,7 @@ import io.cucumber.java.Scenario;
 
 	    @Before
 	    public void setUp() {
-	        driver = DriverFactory.initDriver("firefox"); // ✅ initialize driver
+	        driver = DriverFactory.initDriver("chrome"); // ✅ initialize driver
 	    }
 
 	    @After
@@ -23,7 +23,7 @@ import io.cucumber.java.Scenario;
 	        if (driver != null) {
 	            if (scenario.isFailed()) {
 	                final byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-	                scenario.attach(screenshot, "image/png", "Failed Step Screenshot");
+	                scenario.attach(screenshot, "image/png", "Failed step screenshot");
 	            }
 	            DriverFactory.quitDriver(); // ✅ quit safely
 	        }

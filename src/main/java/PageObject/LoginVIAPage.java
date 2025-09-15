@@ -25,8 +25,8 @@ public class LoginVIAPage {
 	public void clickManageGatewaySettings() 
 	{
 		
-		//driver.findElement(Advanced).click();
-		//driver.findElement(proceed).click();
+		driver.findElement(Advanced).click();
+		driver.findElement(proceed).click();
 		driver.findElement(ManageGatewaySettings).click();
 		
 	}

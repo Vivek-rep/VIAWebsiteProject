@@ -12,7 +12,7 @@ import io.cucumber.junit.*;
     plugin = {
        "pretty",
         "html:target/report.html",
-        "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
+        //"com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
         "rerun:target/FailedTestCases.txt"
         
     }

@@ -47,9 +47,9 @@ public class VIAStepDefinition {
 	}
 
 	@Then("VIA Dashboard page should be appeared")
-	public void via_dashboard_page_should_be_appeared() {
+	public void via_dashboard_page_should_be_appeared() throws InterruptedException {
 	   String actualURL="https://172.30.94.55/home";
-	 
+	 Thread.sleep(2000);
 	   String currentURL=driver.getCurrentUrl();
 	   
 	   System.out.println(actualURL);

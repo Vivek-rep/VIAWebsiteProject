@@ -13,5 +13,5 @@ Examples:
 | vivek    | supass    |
 |vivek     | Vivek@1234|
 |final     | news      |
-|four      | login     |
+|four      | four      |
 
