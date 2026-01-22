@@ -3,7 +3,9 @@ package StepDefinition;
 	import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-	import org.openqa.selenium.OutputType;
+
+import org.junit.AfterClass;
+import org.openqa.selenium.OutputType;
 	import org.openqa.selenium.TakesScreenshot;
 	import org.openqa.selenium.WebDriver;
 
@@ -12,9 +14,9 @@ import io.cucumber.java.Scenario;
 
 	    private WebDriver driver;
 
-	    @Before
+	    @Before //("@LoginNeeded")
 	    public void setUp() {
-	        driver = DriverFactory.initDriver("chrome"); // ✅ initialize driver
+	        driver = DriverFactory.initDriver("firefox"); // ✅ initialize driver
 	    }
 
 	    @After
@@ -25,8 +27,13 @@ import io.cucumber.java.Scenario;
 	                final byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
 	                scenario.attach(screenshot, "image/png", "Failed step screenshot");
 	            }
-	            DriverFactory.quitDriver(); // ✅ quit safely
 	        }
+	    }
+	    
+	    @AfterClass
+	    public void quit() {
+            driver = DriverFactory.quitDriver(); // ✅ quit safely
+
 	    }
 	}
 

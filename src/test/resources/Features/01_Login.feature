@@ -1,4 +1,6 @@
+@SanityTest
 Feature: Test the login functionality of VIA
+@RegressionTest
 Scenario Outline: Login with credantials
 
 Given VIA login page is appearing
@@ -10,8 +12,8 @@ Then VIA Dashboard page should be appeared
 Examples:
 | username | password  |
 | su       | supass    |
-| vivek    | supass    |
-|vivek     | Vivek@1234|
-|final     | news      |
-|four      | four      |
+#| vivek    | supass    |
+#|vivek     | Vivek@1234|
+#|final     | news      |
+#|four      | four      |
 

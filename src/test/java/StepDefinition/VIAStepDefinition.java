@@ -19,14 +19,15 @@ public class VIAStepDefinition {
 	
 	@Given("VIA login page is appearing")
 	public void via_login_page_is_appearing() {
+		
 		 driver = DriverFactory.getDriver();        // ✅ always from DriverFactory
-		driver.get("https://172.30.94.55/viaIndex/index");
+		driver.get("https://172.30.92.79/viaIndex/index");
 		
 	}
 
 	@And("user click on manage configuration setting for login")
 	public void user_click_on_manage_configuration_setting_for_login() {
-		//Thread.sleep(2000);
+		
 		lpom = new LoginVIAPage(driver);    // ✅ init page object only now
 		lpom.clickManageGatewaySettings();
 	    
@@ -48,7 +49,7 @@ public class VIAStepDefinition {
 
 	@Then("VIA Dashboard page should be appeared")
 	public void via_dashboard_page_should_be_appeared() throws InterruptedException {
-	   String actualURL="https://172.30.94.55/home";
+	   String actualURL="https://172.30.92.79/home";
 	 Thread.sleep(2000);
 	   String currentURL=driver.getCurrentUrl();
 	   
