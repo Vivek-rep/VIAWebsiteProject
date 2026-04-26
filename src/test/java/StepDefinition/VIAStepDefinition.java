@@ -10,6 +10,7 @@ import PageObject.LoginVIAPage;
 import io.cucumber.java.en.*;
 import io.cucumber.messages.types.Duration;
 import io.github.bonigarcia.wdm.WebDriverManager;
+import utils.ConfigReader;
 
 public class VIAStepDefinition {
 	
@@ -21,7 +22,9 @@ public class VIAStepDefinition {
 	public void via_login_page_is_appearing() {
 		
 		 driver = DriverFactory.getDriver();        // ✅ always from DriverFactory
-		driver.get("https://172.30.92.79/viaIndex/index");
+		 String loginURL =
+			        ConfigReader.getProperty("base.url") + "/viaIndex/index";
+		driver.get(loginURL);
 		
 	}
 
@@ -49,12 +52,10 @@ public class VIAStepDefinition {
 
 	@Then("VIA Dashboard page should be appeared")
 	public void via_dashboard_page_should_be_appeared() throws InterruptedException {
-	   String actualURL="https://172.30.92.79/home";
+	   String ExpectedURL=ConfigReader.getProperty("base.url") + "/home";
 	 Thread.sleep(2000);
-	   String currentURL=driver.getCurrentUrl();
+	   String ActualURL=driver.getCurrentUrl();
 	   
-	   System.out.println(actualURL);
-	   System.out.println(currentURL);
-	   Assert.assertEquals("❌ Login did not redirect to Dashboard!",actualURL, currentURL);	   
+	   Assert.assertEquals("❌ Login did not redirect to Dashboard!",ExpectedURL, ActualURL);	   
 	}
 }

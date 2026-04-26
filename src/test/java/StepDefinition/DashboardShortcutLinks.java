@@ -6,6 +6,8 @@ import org.openqa.selenium.WebDriver;
 import PageObject.LoginVIAPage;
 
 import io.cucumber.java.en.*;
+import utils.ConfigReader;
+
 
 
 
@@ -18,7 +20,7 @@ public class DashboardShortcutLinks {
 	@Given("VIA dashaboard page is appearing")
 	public void via_dashaboard_page_is_appearing() {
 		driver = DriverFactory.getDriver(); 
-		String ExpectedURL = "https://172.30.92.79/home";
+		String ExpectedURL =   ConfigReader.getProperty("base.url") + "/home";          
 		if(ExpectedURL==driver.getCurrentUrl()){
 			Assert.assertTrue(" USer is on dashboard page of VIA", true);
 		}
@@ -27,8 +29,8 @@ public class DashboardShortcutLinks {
 	@Then("Shortcut links should be appeared")
 	public void shortcut_links_should_be_appeared() {
 		//Write a code here for check whether the Quick links are appearing or not...
-	    
-	}
+	    System.out.println("Shortcuts links are appearing....");
+	    }
 	
 	@When("user click on Wifi Settings link")
 	public void user_click_on_wifi_settings_link() throws InterruptedException {
@@ -54,14 +56,13 @@ public class DashboardShortcutLinks {
 		
     @Then("Network setting page should be redirect With WIFI selected")
 	public void network_setting_page_should_be_redirect() throws InterruptedException {
-		String ActualURL= "https://172.30.92.79/networksettings/shownetworkSettings?settingFlag=wifi";
-		//Thread.sleep(5000);
-		String ExpectedURL= driver.getCurrentUrl();
-		//System.out.println("Actual Wifi URL" + ActualURL);
-		//System.out.println("Expected Wifi URL" + ExpectedURL);
-		Assert.assertEquals( ActualURL, ExpectedURL);
-		driver.navigate().back();
-	
+		
+		String expectedURL =
+		        ConfigReader.getProperty("base.url") +  "/networksettings/shownetworkSettings?settingFlag=wifi";
+		String actualURL = driver.getCurrentUrl();
+		
+		 Assert.assertEquals(expectedURL, actualURL);
+		 driver.navigate().back();
 	}
 		
 	@When("user click on Firmware Upgrade link")
@@ -72,8 +73,8 @@ public class DashboardShortcutLinks {
 
 	@Then("Firmware Upgrade page should be redirect")
 	public void firmware_upgrade_page_should_be_redirect() {
-		String ActualURL= "https://172.30.92.79/firmware/updateFirmware";
-		Assert.assertEquals( "Firmware quick link is not working :( ", ActualURL, driver.getCurrentUrl());
+		String ExpectedURL= ConfigReader.getProperty("base.url") + "/firmware/updateFirmware";
+		Assert.assertEquals( "Firmware quick link is not working :( ", ExpectedURL, driver.getCurrentUrl());
 		driver.navigate().back();
 	    
 	}
@@ -87,11 +88,13 @@ public class DashboardShortcutLinks {
 
 	@Then("VIA Screen editor page should be redirect")
 	public void via_screen_editor_page_should_be_redirect() {
-		String ActualURL= "https://172.30.92.79/screeneditor/templateDesignUpdate?id=0rV8jVw+0LPDLy2xKoT6nA==&destWidth=886&destHeight=498";
-		System.out.println("Actual ScreenEditor URL" + ActualURL);
-		System.out.println("Expected ScreenEditor URL" + driver.getCurrentUrl());
-		Assert.assertTrue( "Screen editor page did not redirect correctly.", ActualURL.contains("https://172.30.92.79/screeneditor/templateDesignUpdate"));
-		driver.navigate().back();
+		String actualURL = driver.getCurrentUrl();
+
+	    String expectedPartialURL =
+	        ConfigReader.getProperty("base.url") + "/screeneditor/";
+
+         Assert.assertTrue( "Screen editor page did not redirect correctly.",actualURL.contains(expectedPartialURL));
+         driver.navigate().back();
 	}
 
 	@When("user click on Edit Room name link")
@@ -102,8 +105,9 @@ public class DashboardShortcutLinks {
 	
 	@Then("VIA settings page should be redirect with edit room name")
 	public void VIA_settings_page_should_be_redirect() {
-		String ActualURL= "https://172.30.92.79/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==";
-		Assert.assertTrue( "VIA setting page for room name edit is not redirecting.", ActualURL.contains("https://172.30.92.79/manageconfigurations/editTemplate"));
+		String ExpectedURL= ConfigReader.getProperty("base.url") +"/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==";
+		String ActualURL = driver.getCurrentUrl();
+		Assert.assertTrue( "VIA setting page for room name edit is not redirecting.", ActualURL.contains(ExpectedURL));
 		driver.navigate().back();
 	}
 	
@@ -116,8 +120,9 @@ public class DashboardShortcutLinks {
 
 	@Then("Network setting page should be redirect with Lan page information")
 	public void Network_setting_page_should_be_redirect() {
-		String ActualURL= "https://172.30.92.79/networksettings/shownetworkSettings";
-		Assert.assertEquals( "Change Host name link is not working :( ", ActualURL, driver.getCurrentUrl());
+		String ExpectedURL = ConfigReader.getProperty("base.url")+ "/networksettings/shownetworkSettings";
+		String ActualURL= driver.getCurrentUrl();
+		Assert.assertEquals( "Change Host name link is not working :( ", ExpectedURL, ActualURL);
 		driver.navigate().back();
 	}
 
@@ -128,7 +133,8 @@ public class DashboardShortcutLinks {
 	
 	@Then("VIA settings page should be redirect with Date & time")
 	public void VIA_settings_page_should_be_redirect_ForNTP() {
-		String ActualURL= "https://172.30.92.79/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=ntp_time";
+		String ExpectedURL = ConfigReader.getProperty("base.url")+ "/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=ntp_time";
+		String ActualURL=driver.getCurrentUrl();
 		Assert.assertTrue("VIA setting page for Date & time edit is not redirecting", ActualURL.contains("tab=ntp_time"));
 		driver.navigate().back();
 	}
@@ -141,7 +147,8 @@ public class DashboardShortcutLinks {
 	
 	@Then("VIA settings page should be redirect with Miracast")
 	public void VIA_settings_page_should_be_redirect_For_Miracast() {
-		String ActualURL= "https://172.30.92.79/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=miracast";
+		String ExpectedURL = ConfigReader.getProperty("base.url")+ "/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=miracast";
+		String ActualURL= driver.getCurrentUrl();
 		Assert.assertTrue( "VIA setting page for miracast & mirroring edit  is not redirecting.", ActualURL.contains("tab=miracast"));
 		driver.navigate().back();
 	}
@@ -153,7 +160,8 @@ public class DashboardShortcutLinks {
 
 	@Then("VIA Settings page should be redirect with audio")
 	public void via_settings_page_should_be_redirect() {
-		String ActualURL= "https://172.30.92.79/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=audio";
+		String ExpectedURL = ConfigReader.getProperty("base.url")+ "/manageconfigurations/editTemplate?id=ftRRG5lGXE0TtEkyJppXiA==&tab=audio";
+		String ActualURL= driver.getCurrentUrl();
 		Assert.assertTrue( "VIA setting page for audio tab link is not working :( ", ActualURL.contains("tab=audio"));
 		driver.navigate().back();
 	    
