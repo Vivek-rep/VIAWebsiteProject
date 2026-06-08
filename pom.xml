@@ -10,6 +10,13 @@
 			<artifactId>cucumber-java</artifactId>
 			<version>7.27.0</version>
 		</dependency>
+		
+		<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.30</version>   <!-- was probably 1.18.12 or older -->
+    <scope>provided</scope>
+</dependency>
 
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
