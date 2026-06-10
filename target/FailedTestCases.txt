@@ -1,0 +1,2 @@
+file:src/test/resources/features/01_Login.feature:14
+file:src/test/resources/features/02_DashboardShortcuts.feature:3
