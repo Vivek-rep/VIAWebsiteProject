@@ -14,7 +14,8 @@ import io.cucumber.junit.*;
     		  // tags ="@RegressionTest",
     plugin = {
        "pretty",
-       "html:target/cucumber-reports/report.html",
+       "html:target/cucumber-reports",
+       "json:target/cucumber.json",
      
         "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
         "rerun:target/FailedTestCases.txt"
